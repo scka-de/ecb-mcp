@@ -1,6 +1,6 @@
 import { parseEcbCsv } from "../csv-parser.js";
 import type { EcbClient } from "../ecb-client.js";
-import { buildIcpKey } from "../sdmx-keys.js";
+import { buildHicpKey } from "../sdmx-keys.js";
 
 export interface GetInflationInput {
   country?: string;
@@ -16,7 +16,7 @@ export async function handleGetInflation(
 ): Promise<string> {
   const country = input.country || "U2";
   const measure = input.measure || "annual_rate";
-  const key = buildIcpKey(country, measure);
+  const key = buildHicpKey(country, measure);
 
   const params: Record<string, string> = {};
   if (input.startPeriod) params.startPeriod = input.startPeriod;
@@ -24,7 +24,7 @@ export async function handleGetInflation(
   if (input.lastNObservations)
     params.lastNObservations = String(input.lastNObservations);
 
-  const csv = await client.fetchData("ICP", key, params);
+  const csv = await client.fetchData("HICP", key, params);
   const rows = parseEcbCsv(csv);
 
   if (rows.length === 0) {
@@ -33,10 +33,11 @@ export async function handleGetInflation(
 
   const area =
     country.toUpperCase() === "U2" ? "Euro Area" : country.toUpperCase();
-  const measureLabel =
-    measure.toLowerCase() === "index" ? "Index" : "Annual Rate (%)";
+  const isIndex = key.endsWith(".INX");
+  const measureLabel = isIndex ? "Index" : "Annual Rate (%)";
+  const contextLabel = isIndex ? "Index (2025 = 100)" : measureLabel;
 
-  const header = `HICP Inflation — ${area}, ${measureLabel} (source: ECB)`;
+  const header = `HICP Inflation — ${area}, ${contextLabel} (source: ECB)`;
   const csvLines = [`Date,${measureLabel}`];
   for (const row of rows) {
     csvLines.push(`${row.TIME_PERIOD},${row.OBS_VALUE}`);

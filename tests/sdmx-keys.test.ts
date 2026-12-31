@@ -3,6 +3,7 @@ import {
   buildBsiKey,
   buildExrKey,
   buildFmKey,
+  buildHicpKey,
   buildIcpKey,
   buildYcKey,
 } from "../src/sdmx-keys.js";
@@ -126,6 +127,32 @@ describe("buildIcpKey", () => {
 
   it("is case-insensitive", () => {
     expect(buildIcpKey("de", "INDEX")).toBe("M.DE.N.000000.4.INX");
+  });
+});
+
+describe("buildHicpKey", () => {
+  it("defaults to the current euro area annual rate key", () => {
+    expect(buildHicpKey()).toBe("M.U2.N.000000.4D0.ANR");
+  });
+
+  it.each(["U2", "DE", "FR", "IT", "ES"])(
+    "builds both documented HICP measures for %s",
+    (country) => {
+      expect(buildHicpKey(country, "annual_rate")).toBe(
+        `M.${country}.N.000000.4D0.ANR`,
+      );
+      expect(buildHicpKey(country, "index")).toBe(
+        `M.${country}.N.000000.4D0.INX`,
+      );
+    },
+  );
+
+  it("normalizes lowercase country and raw measure codes", () => {
+    expect(buildHicpKey(" de ", "inx")).toBe("M.DE.N.000000.4D0.INX");
+  });
+
+  it("rejects malformed country segments", () => {
+    expect(() => buildHicpKey("DE/FR")).toThrowError(/Invalid country/);
   });
 });
 

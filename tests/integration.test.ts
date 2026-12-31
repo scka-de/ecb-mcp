@@ -121,6 +121,7 @@ describe.skipIf(SKIP)("Integration: live ECB API", () => {
       });
 
       expect(result).toContain("DE");
+      expect(result).toMatch(/^\d{4}-\d{2},-?\d+(?:\.\d+)?$/m);
     }, 15000);
 
     it("fetches index measure", async () => {
@@ -129,7 +130,31 @@ describe.skipIf(SKIP)("Integration: live ECB API", () => {
         lastNObservations: 1,
       });
 
-      expect(result).toContain("Index");
+      expect(result).toContain("Index (2025 = 100)");
+      expect(result).toMatch(/^\d{4}-\d{2},-?\d+(?:\.\d+)?$/m);
+    }, 15000);
+
+    it("returns both published months from issue #2", async () => {
+      const result = await handleGetInflation(client, {
+        startPeriod: "2026-04",
+        endPeriod: "2026-05",
+      });
+
+      expect(result).toMatch(/^2026-04,-?\d+(?:\.\d+)?$/m);
+      expect(result).toMatch(/^2026-05,-?\d+(?:\.\d+)?$/m);
+    }, 15000);
+
+    it("returns historical HICP observations on the rebased index", async () => {
+      const result = await handleGetInflation(client, {
+        country: "DE",
+        measure: "index",
+        startPeriod: "2024-12",
+        endPeriod: "2025-01",
+      });
+
+      expect(result).toContain("Index (2025 = 100)");
+      expect(result).toMatch(/^2024-12,-?\d+(?:\.\d+)?$/m);
+      expect(result).toMatch(/^2025-01,-?\d+(?:\.\d+)?$/m);
     }, 15000);
   });
 

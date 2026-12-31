@@ -109,7 +109,8 @@ server.tool(
   `Get HICP inflation data from the ECB — the official eurozone inflation measure.
 
 Returns the Harmonised Index of Consumer Prices (HICP) as published by Eurostat via the ECB.
-Available as annual rate of change (%) or index level, for the euro area or individual countries.
+Available as annual rate of change (%) or index level (2025 = 100), for the euro area or individual countries.
+Uses the current HICP dataset for all requested dates, including its republished historical series.
 
 Examples of questions this tool answers:
 - "What is the current eurozone inflation rate?"

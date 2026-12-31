@@ -95,6 +95,8 @@ Euro area government bond yield curve. AAA-rated sovereign spot rates from 3 mon
 
 HICP inflation — the official eurozone inflation measure. Available for the euro area as a whole or individual countries.
 
+Since February 2026 the ECB has replaced its discontinued `ICP` dataset with `HICP`. The tool uses the current dataset for all dates, including its republished historical observations. Index levels use the new reference year (2025 = 100); do not concatenate them with the old 2015-based index.
+
 ```
 "What's the current eurozone inflation rate?"
 "Germany's inflation over the past year"
