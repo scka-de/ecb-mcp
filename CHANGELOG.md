@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+### Fixed
+
+- Use the ECB's current HICP dataset with Eurostat provider code `4D0` for inflation queries, including its republished historical series ([#2](https://github.com/scka-de/ecb-mcp/issues/2), [#3](https://github.com/scka-de/ecb-mcp/pull/3)).
+- Label the index reference year (2025 = 100) and avoid mixing the retired ICP series with the current index. Existing tool inputs and CSV columns are unchanged.
+- Align the npm package, MCP server runtime version, and MCP registry manifest for this release.
+
 ## 0.1.0 (2026-03-29)
 
 Initial release.

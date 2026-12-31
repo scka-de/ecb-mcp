@@ -1,6 +1,6 @@
 {
   "name": "ecb-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.scka-de/ecb-mcp",
   "description": "MCP server for European Central Bank data — exchange rates, interest rates, yield curves, inflation, money supply, and more via the ECB SDMX API",
   "type": "module",
