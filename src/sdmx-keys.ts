@@ -9,7 +9,8 @@
  *   EXR: {freq}.{target}.EUR.SP00.A
  *   FM:  B.U2.EUR.4F.KR.{instrument}.LEV
  *   YC:  B.U2.EUR.4F.G_N_A.SV_C_YM.{maturity}
- *   ICP: M.{country}.N.000000.4.{measure}
+ *   HICP: M.{country}.N.000000.4D0.{measure}
+ *   ICP (legacy): M.{country}.N.000000.4.{measure}
  *   BSI: M.{country}.Y.V.{item}.X.{type}.U2.2300.Z01.E
  */
 
@@ -42,7 +43,7 @@ const BSI_DATA_TYPE_MAP: Record<string, string> = {
   GROWTH_RATE: "4",
 };
 
-const ICP_MEASURE_MAP: Record<string, string> = {
+const HICP_MEASURE_MAP: Record<string, string> = {
   ANNUAL_RATE: "ANR",
   INDEX: "INX",
 };
@@ -112,7 +113,7 @@ export function buildYcKey(maturity?: string, issuerType?: string): string {
 }
 
 /**
- * HICP inflation (ICP dataflow).
+ * Legacy ICP inflation series (discontinued in February 2026).
  * Template: M.{country}.N.000000.4.{measure}
  *
  * Country defaults to "U2" (euro area).
@@ -121,8 +122,20 @@ export function buildYcKey(maturity?: string, issuerType?: string): string {
 export function buildIcpKey(country = "U2", measure = "annual_rate"): string {
   const c = validateSegment(country, "country");
   const m =
-    ICP_MEASURE_MAP[normalize(measure)] || validateSegment(measure, "measure");
+    HICP_MEASURE_MAP[normalize(measure)] || validateSegment(measure, "measure");
   return `M.${c}.N.000000.4.${m}`;
+}
+
+/**
+ * Current headline inflation (HICP dataflow, introduced in February 2026).
+ * Template: M.{country}.N.000000.4D0.{measure}
+ * Eurostat is the data provider (4D0); the suffix is ANR or INX.
+ */
+export function buildHicpKey(country = "U2", measure = "annual_rate"): string {
+  const c = validateSegment(country, "country");
+  const m =
+    HICP_MEASURE_MAP[normalize(measure)] || validateSegment(measure, "measure");
+  return `M.${c}.N.000000.4D0.${m}`;
 }
 
 /**
